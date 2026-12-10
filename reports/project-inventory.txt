@@ -1,0 +1,151 @@
+=== STATUS GIT ===
+## master...origin/master
+?? reports/project-inventory.txt
+
+=== REMOTE ===
+origin	git@github.com:bralingmas7/termux-hybrid-keyboard.git (fetch)
+origin	git@github.com:bralingmas7/termux-hybrid-keyboard.git (push)
+
+=== STRUKTUR PROYEK ===
+total 466
+drwx------. 14 u0_a523 u0_a523   3452 Dec 10 17:34 .
+drwx------. 37 u0_a523 u0_a523   4096 Dec 10 17:29 ..
+drwx------.  7 u0_a523 u0_a523   3452 Dec 10 17:35 .git
+-rw-------.  1 u0_a523 u0_a523     47 Dec 10 17:30 .gitattributes
+drwx------.  3 u0_a523 u0_a523   3452 Dec 10 17:30 .github
+-rw-------.  1 u0_a523 u0_a523    165 Dec 10 17:30 .gitignore
+-rw-------.  1 u0_a523 u0_a523     86 Dec 10 17:30 .gitmodules
+-rw-------.  1 u0_a523 u0_a523   1122 Dec 10 17:30 AI.md
+-rw-------.  1 u0_a523 u0_a523   2182 Dec 10 17:30 AndroidManifest.xml
+-rw-------.  1 u0_a523 u0_a523   7889 Dec 10 17:30 CONTRIBUTING.md
+-rw-------.  1 u0_a523 u0_a523  35149 Dec 10 17:30 LICENSE
+-rw-------.  1 u0_a523 u0_a523   2970 Dec 10 17:30 README.md
+drwx------.  2 u0_a523 u0_a523   3452 Dec 10 17:30 assets
+-rw-------.  1 u0_a523 u0_a523   6997 Dec 10 17:30 build.gradle.kts
+-rw-------.  1 u0_a523 u0_a523   3409 Dec 10 17:30 check_layout.output
+-rw-------.  1 u0_a523 u0_a523   5857 Dec 10 17:30 check_layout.py
+drwx------.  2 u0_a523 u0_a523   3452 Dec 10 17:30 doc
+drwx------.  3 u0_a523 u0_a523   3452 Dec 10 17:30 fastlane
+-rw-------.  1 u0_a523 u0_a523   2373 Dec 10 17:30 funding.json
+-rw-------.  1 u0_a523 u0_a523   1282 Dec 10 17:30 gen_emoji.py
+-rw-------.  1 u0_a523 u0_a523   2729 Dec 10 17:30 gen_layouts.py
+-rw-------.  1 u0_a523 u0_a523  12035 Dec 10 17:30 gen_method_xml.py
+-rwx------.  1 u0_a523 u0_a523  18098 Dec 10 17:30 gen_sinhala_phonetic_layout.py
+drwx------.  3 u0_a523 u0_a523   3452 Dec 10 17:30 gradle
+-rw-------.  1 u0_a523 u0_a523    134 Dec 10 17:30 gradle.properties
+-rwx------.  1 u0_a523 u0_a523   8733 Dec 10 17:30 gradlew
+-rw-------.  1 u0_a523 u0_a523   2843 Dec 10 17:30 gradlew.bat
+-rw-------.  1 u0_a523 u0_a523 245607 Dec 10 17:30 logo.hex.svg
+-rw-------.  1 u0_a523 u0_a523     67 Dec 10 17:30 proguard-rules.pro
+-rw-------.  1 u0_a523 u0_a523   1302 Dec 10 17:30 release.Dockerfile
+drwx------.  2 u0_a523 u0_a523   3452 Dec 10 17:35 reports
+drwx------. 55 u0_a523 u0_a523   3452 Dec 10 17:30 res
+drwx------.  2 u0_a523 u0_a523   3452 Dec 10 17:30 scripts
+-rw-------.  1 u0_a523 u0_a523    293 Dec 10 17:30 settings.gradle.kts
+-rw-------.  1 u0_a523 u0_a523   1663 Dec 10 17:30 shell.nix
+drwx------.  7 u0_a523 u0_a523   3452 Dec 10 17:30 srcs
+-rw-------.  1 u0_a523 u0_a523   4647 Dec 10 17:30 sync_translations.py
+drwx------.  3 u0_a523 u0_a523   3452 Dec 10 17:30 test
+drwx------.  3 u0_a523 u0_a523   3452 Dec 10 17:30 vendor
+
+=== FILE PROYEK ===
+./.gitattributes
+./.github/FUNDING.yml
+./.github/workflows/check-generated.yml
+./.github/workflows/make-apk.yml
+./.gitignore
+./.gitmodules
+./AI.md
+./AndroidManifest.xml
+./CONTRIBUTING.md
+./LICENSE
+./README.md
+./assets/special_font.ttf
+./build.gradle.kts
+./check_layout.output
+./check_layout.py
+./doc/Custom-layouts.md
+./doc/Possible-key-values.md
+./funding.json
+./gen_emoji.py
+./gen_layouts.py
+./gen_method_xml.py
+./gen_sinhala_phonetic_layout.py
+./gradle.properties
+./gradle/wrapper/gradle-wrapper.jar
+./gradle/wrapper/gradle-wrapper.properties
+./gradlew
+./gradlew.bat
+./logo.hex.svg
+./proguard-rules.pro
+./release.Dockerfile
+./reports/README.md
+./reports/project-inventory.txt
+./res/drawable/btn_change_dictionary.xml
+./res/drawable/cog_outline.xml
+./res/drawable/doc_anim_circle.xml
+./res/drawable/doc_anim_round_trip.xml
+./res/drawable/doc_anim_swipe.xml
+./res/drawable/doc_key_g.xml
+./res/drawable/doc_key_u.xml
+./res/drawable/ic_clipboard_paste.xml
+./res/drawable/ic_clipboard_save.xml
+./res/drawable/ic_delete.xml
+./res/drawable/ic_download.xml
+./res/drawable/ic_launcher_background.xml
+./res/drawable/ic_launcher_foreground.xml
+./res/drawable/suggestions_item_background.xml
+./res/layout/candidates_status_no_dict.xml
+./res/layout/clipboard_history_entry.xml
+./res/layout/clipboard_pane.xml
+./res/layout/clipboard_pin_entry.xml
+./res/layout/dialog_edit_text.xml
+./res/layout/dictionaries_activity.xml
+./res/layout/dictionary_download_item.xml
+./res/layout/emoji_pane.xml
+./res/layout/keyboard.xml
+./res/layout/launcher_activity.xml
+./res/layout/pref_layouts_add_btn.xml
+./res/layout/pref_listgroup_add_btn.xml
+./res/layout/pref_listgroup_group.xml
+./res/layout/pref_listgroup_item_widget.xml
+./res/menu/launcher_menu.xml
+./res/mipmap-anydpi-v26/ic_launcher.xml
+./res/mipmap-hdpi/ic_launcher.png
+./res/mipmap-mdpi/ic_launcher.png
+./res/mipmap-xhdpi/ic_launcher.png
+./res/mipmap-xxhdpi/ic_launcher.png
+./res/mipmap-xxxhdpi/ic_launcher.png
+./res/raw/emojis.txt
+./res/values-ar/strings.xml
+./res/values-ars/strings.xml
+./res/values-arz/strings.xml
+./res/values-bn-rBD/strings.xml
+./res/values-ca/strings.xml
+./res/values-cs/strings.xml
+./res/values-da/strings.xml
+./res/values-de/strings.xml
+./res/values-es/strings.xml
+./res/values-et/strings.xml
+./res/values-fa/strings.xml
+./res/values-fi/strings.xml
+./res/values-fil/strings.xml
+./res/values-fr/strings.xml
+./res/values-hi/strings.xml
+./res/values-hu/strings.xml
+./res/values-in/strings.xml
+./res/values-it/strings.xml
+./res/values-ja/strings.xml
+./res/values-ko/strings.xml
+./res/values-lv/strings.xml
+./res/values-ml/strings.xml
+./res/values-ms/strings.xml
+./res/values-my/strings.xml
+./res/values-nl/strings.xml
+./res/values-pl/strings.xml
+./res/values-pt/strings.xml
+./res/values-ro/strings.xml
+./res/values-ru/strings.xml
+./res/values-si/strings.xml
+./res/values-sl/strings.xml
+./res/values-ta/strings.xml
