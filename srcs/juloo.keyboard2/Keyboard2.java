@@ -162,6 +162,22 @@ public class Keyboard2 extends InputMethodService
     _keyboard_container_view = (ViewGroup)inflate_view(R.layout.keyboard);
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
+
+    _keyboard_container_view.findViewById(R.id.toolbar_copy)
+      .setOnClickListener(v -> dispatch_toolbar_editing(KeyValue.Editing.COPY));
+    _keyboard_container_view.findViewById(R.id.toolbar_paste)
+      .setOnClickListener(v -> dispatch_toolbar_editing(KeyValue.Editing.PASTE));
+  }
+
+  private void dispatch_toolbar_editing(KeyValue.Editing action)
+  {
+    KeyValue key = new KeyValue(
+      "Toolbar",
+      KeyValue.Kind.Editing,
+      action.ordinal(),
+      0
+    );
+    _keyeventhandler.key_up(key, Pointers.Modifiers.EMPTY);
   }
 
   InputMethodManager get_imm()
