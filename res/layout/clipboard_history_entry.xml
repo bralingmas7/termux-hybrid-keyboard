@@ -21,7 +21,7 @@
       android:ellipsize="end"
       android:clickable="true"
       android:focusable="true"
-      android:background="?attr/selectableItemBackground"/>
+      android:background="?android:attr/selectableItemBackground"/>
 
   <View
       android:id="@+id/clipboard_entry_addpin"
