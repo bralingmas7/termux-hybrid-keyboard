@@ -167,6 +167,8 @@ public class Keyboard2 extends InputMethodService
       .setOnClickListener(v -> dispatch_toolbar_editing(KeyValue.Editing.COPY));
     _keyboard_container_view.findViewById(R.id.toolbar_paste)
       .setOnClickListener(v -> paste_from_clipboard());
+    _keyboard_container_view.findViewById(R.id.toolbar_clipboard)
+      .setOnClickListener(v -> dispatch_toolbar_event(KeyValue.Event.SWITCH_CLIPBOARD));
   }
 
   private void dispatch_toolbar_editing(KeyValue.Editing action)
@@ -175,6 +177,17 @@ public class Keyboard2 extends InputMethodService
       "Toolbar",
       KeyValue.Kind.Editing,
       action.ordinal(),
+      0
+    );
+    _keyeventhandler.key_up(key, Pointers.Modifiers.EMPTY);
+  }
+
+  private void dispatch_toolbar_event(KeyValue.Event event)
+  {
+    KeyValue key = new KeyValue(
+      "Toolbar",
+      KeyValue.Kind.Event,
+      event.ordinal(),
       0
     );
     _keyeventhandler.key_up(key, Pointers.Modifiers.EMPTY);

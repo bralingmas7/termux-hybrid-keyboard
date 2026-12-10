@@ -25,6 +25,15 @@
       android:minHeight="40dp"
       android:text="Paste"
       android:textAllCaps="false" />
+
+    <Button
+      android:id="@+id/toolbar_clipboard"
+      android:layout_width="0dp"
+      android:layout_height="40dp"
+      android:layout_weight="1"
+      android:minHeight="40dp"
+      android:text="Clipboard"
+      android:textAllCaps="false" />
   </LinearLayout>
 
   <juloo.keyboard2.suggestions.CandidatesView android:id="@+id/candidates_view" style="@style/candidates_view">
