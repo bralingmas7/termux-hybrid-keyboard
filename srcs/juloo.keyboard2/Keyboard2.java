@@ -169,6 +169,8 @@ public class Keyboard2 extends InputMethodService
       .setOnClickListener(v -> paste_from_clipboard());
     _keyboard_container_view.findViewById(R.id.toolbar_clipboard)
       .setOnClickListener(v -> dispatch_toolbar_event(KeyValue.Event.SWITCH_CLIPBOARD));
+    _keyboard_container_view.findViewById(R.id.toolbar_tool)
+      .setOnClickListener(v -> start_activity(FileExplorerActivity.class));
   }
 
   private void dispatch_toolbar_editing(KeyValue.Editing action)

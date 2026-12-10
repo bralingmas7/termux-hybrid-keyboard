@@ -19,6 +19,10 @@
       </intent-filter>
     </activity>
 
+    <activity
+      android:name="juloo.keyboard2.FileExplorerActivity"
+      android:theme="@style/appTheme"
+      android:exported="false" />
     <activity android:name="juloo.keyboard2.LauncherActivity" android:icon="@mipmap/ic_launcher" android:theme="@style/appTheme" android:exported="true" android:directBootAware="true">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
