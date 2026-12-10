@@ -209,7 +209,8 @@ public class Keyboard2 extends InputMethodService
     CharSequence text = clip.getItemAt(0).coerceToText(this);
 
     if (text != null)
-      _keyeventhandler.send_text(text.toString());
+      _keyeventhandler.send_text(
+        ClipboardHistoryService.remove_leading_whitespace(text.toString()));
   }
 
   InputMethodManager get_imm()

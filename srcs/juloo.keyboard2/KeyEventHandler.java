@@ -151,7 +151,7 @@ public final class KeyEventHandler
   @Override
   public void paste_from_clipboard_pane(String content)
   {
-    send_text(content);
+    send_text(ClipboardHistoryService.remove_leading_whitespace(content));
   }
 
   @Override

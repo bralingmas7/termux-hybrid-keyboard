@@ -47,6 +47,20 @@ public final class ClipboardHistoryService
       _paste_callback.paste_from_clipboard_pane(clip);
   }
 
+  /** Remove whitespace only from the beginning of pasted text. */
+  public static String remove_leading_whitespace(String text)
+  {
+    int start = 0;
+    while (start < text.length())
+    {
+      int cp = text.codePointAt(start);
+      if (!Character.isWhitespace(cp) && !Character.isSpaceChar(cp))
+        break;
+      start += Character.charCount(cp);
+    }
+    return text.substring(start);
+  }
+
   /** The maximum size limits the amount of user data stored in memory but also
       gives a sense to the user that the history is not persisted and can be
       forgotten as soon as the app stops. */
