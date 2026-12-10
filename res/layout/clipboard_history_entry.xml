@@ -1,30 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
-    android:layout_width="fill_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginHorizontal="8dp"
-    android:layout_marginVertical="4dp"
-    android:padding="8dp"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="7dp"
     android:background="@drawable/clipboard_history_card">
 
   <TextView
       android:id="@+id/clipboard_entry_text"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
       android:layout_weight="1"
-      android:padding="8dp"
-      android:textSize="15sp"
+      android:gravity="center_vertical"
+      android:padding="5dp"
+      android:textSize="14sp"
       android:textColor="?attr/colorLabel"
-      android:maxLines="3"
+      android:maxLines="4"
       android:ellipsize="end"
       android:clickable="true"
       android:focusable="true"
       android:background="?android:attr/selectableItemBackground"/>
 
-  <View
-      android:id="@+id/clipboard_entry_addpin"
-      style="@style/clipboardEntryButton"
-      android:background="@drawable/ic_clipboard_save"/>
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="end">
+
+    <View
+        android:id="@+id/clipboard_entry_addpin"
+        style="@style/clipboardEntryButton"
+        android:background="@drawable/ic_clipboard_save"/>
+  </LinearLayout>
 </LinearLayout>

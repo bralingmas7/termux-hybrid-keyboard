@@ -4,15 +4,18 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.util.AttributeSet;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.AbsListView;
+import android.widget.GridView;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public final class ClipboardHistoryView extends NonScrollListView
+public final class ClipboardHistoryView extends NonScrollGridView
   implements ClipboardHistoryService.OnClipboardHistoryChange
 {
   List<String> _history;
@@ -22,6 +25,11 @@ public final class ClipboardHistoryView extends NonScrollListView
   public ClipboardHistoryView(Context ctx, AttributeSet attrs)
   {
     super(ctx, attrs);
+    setNumColumns(2);
+    setHorizontalSpacing(dp(8));
+    setVerticalSpacing(dp(8));
+    setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
+    setSelector(android.R.color.transparent);
     _history = Collections.EMPTY_LIST;
     _adapter = this.new ClipboardEntriesAdapter();
     _service = ClipboardHistoryService.get_service(ctx);
@@ -31,6 +39,24 @@ public final class ClipboardHistoryView extends NonScrollListView
       _history = _service.clear_expired_and_get_history();
     }
     setAdapter(_adapter);
+  }
+
+  int getLabelColor()
+  {
+    TypedValue value = new TypedValue();
+    if (getContext().getTheme().resolveAttribute(
+        R.attr.colorLabel, value, true))
+    {
+      if (value.resourceId != 0)
+        return getResources().getColor(value.resourceId);
+      return value.data;
+    }
+    return 0xFF000000;
+  }
+
+  int dp(int value)
+  {
+    return (int)(value * getResources().getDisplayMetrics().density + 0.5f);
   }
 
   /** The history entry at index [pos] is removed from the history and added to
@@ -87,6 +113,22 @@ public final class ClipboardHistoryView extends NonScrollListView
         v = View.inflate(getContext(), R.layout.clipboard_history_entry, null);
       TextView entryText = (TextView)v.findViewById(R.id.clipboard_entry_text);
       entryText.setText(_history.get(pos));
+      entryText.setTextColor(pos == 0
+          ? 0xFF1B5E20
+          : getLabelColor());
+
+      // Setiap kartu dibuat persegi mengikuti lebar kolom.
+      int tileSize = getColumnWidth();
+      if (tileSize <= 0)
+        tileSize = (_parent.getWidth() - getPaddingLeft()
+            - getPaddingRight() - getHorizontalSpacing()) / 2;
+      if (tileSize > 0)
+        v.setLayoutParams(new AbsListView.LayoutParams(tileSize, tileSize));
+
+      // Kartu pertama adalah clipboard terbaru.
+      v.setBackgroundResource(pos == 0
+          ? R.drawable.clipboard_history_latest_card
+          : R.drawable.clipboard_history_card);
       entryText.setOnClickListener(new View.OnClickListener()
       {
         @Override
