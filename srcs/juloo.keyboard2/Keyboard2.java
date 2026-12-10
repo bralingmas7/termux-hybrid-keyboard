@@ -166,7 +166,7 @@ public class Keyboard2 extends InputMethodService
     _keyboard_container_view.findViewById(R.id.toolbar_copy)
       .setOnClickListener(v -> dispatch_toolbar_editing(KeyValue.Editing.COPY));
     _keyboard_container_view.findViewById(R.id.toolbar_paste)
-      .setOnClickListener(v -> dispatch_toolbar_editing(KeyValue.Editing.PASTE));
+      .setOnClickListener(v -> paste_from_clipboard());
   }
 
   private void dispatch_toolbar_editing(KeyValue.Editing action)
@@ -178,6 +178,25 @@ public class Keyboard2 extends InputMethodService
       0
     );
     _keyeventhandler.key_up(key, Pointers.Modifiers.EMPTY);
+  }
+
+  private void paste_from_clipboard()
+  {
+    android.content.ClipboardManager clipboard =
+      (android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
+
+    if (clipboard == null || !clipboard.hasPrimaryClip())
+      return;
+
+    android.content.ClipData clip = clipboard.getPrimaryClip();
+
+    if (clip == null || clip.getItemCount() == 0)
+      return;
+
+    CharSequence text = clip.getItemAt(0).coerceToText(this);
+
+    if (text != null)
+      _keyeventhandler.send_text(text.toString());
   }
 
   InputMethodManager get_imm()
